@@ -1,17 +1,24 @@
-<h1>New Task</h1>
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-6">
+    <div class="task-card p-5">
+      <h1 class="page-title mb-4">New Task</h1>
 
-<%= form_with model: @task do |form| %>
-  <div>
-    <%= form.label :title %>
-    <%= form.text_field :title %>
+      <%= form_with model: @task do |form| %>
+        <div class="mb-3">
+          <%= form.label :title, class: "form-label fw-semibold" %>
+          <%= form.text_field :title, class: "form-control form-control-lg", placeholder: "What needs doing?" %>
+        </div>
+
+        <div class="mb-4">
+          <%= form.label :details, class: "form-label fw-semibold" %>
+          <%= form.text_area :details, class: "form-control", rows: 4, placeholder: "Add some details..." %>
+        </div>
+
+        <div class="d-flex gap-2">
+          <%= form.submit "Create Task", class: "btn btn-primary rounded-pill px-4" %>
+          <%= link_to "Cancel", tasks_path, class: "btn btn-light rounded-pill px-4" %>
+        </div>
+      <% end %>
+    </div>
   </div>
-
-  <div>
-    <%= form.label :details %>
-    <%= form.text_area :details %>
-  </div>
-
-  <%= form.submit "Create Task" %>
-<% end %>
-
-<%= link_to "Back to list", tasks_path %>
+</div>
